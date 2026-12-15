@@ -1,0 +1,23 @@
+# Garde le calendrier éveillé : Supabase (offre gratuite) met en pause un projet
+# qui ne reçoit presque aucune requête pendant 7 jours. Une petite lecture par jour suffit.
+name: Réveil du calendrier
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire les créneaux (comme un visiteur)
+        run: |
+          URL=$(sed -n "s/.*url: *'\([^']*\)'.*/\1/p" config.js)
+          CLE=$(sed -n "s/.*cle: *'\([^']*\)'.*/\1/p" config.js)
+          if [ -z "$URL" ] || [ -z "$CLE" ]; then echo "config.js pas encore rempli"; exit 0; fi
+          curl -sf -X POST "$URL/rest/v1/rpc/rdv_infos" -H "apikey: $CLE" -H "Content-Type: application/json" -d '{}'

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Prendre RDV · SunStair</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23E8741C'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Nunito; font-weight: 600 900; font-display: swap; src: url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2) format('woff2'); }
+* { box-sizing: border-box; }
+:root { --cream:#FFF6EA; --ink:#2B1D12; --ink2:#6B5747; --cta:#C2560F; --accent:#E8741C; --sun:#FFB547; --peach:#FFE6CC; --green:#2E7D4F; --red:#B52D20; --line:#F0E2D0; }
+html { background: var(--cream); }
+body { margin: 0 auto; max-width: 520px; min-height: 100vh; padding: 20px 18px 40px; font: 600 16px/1.45 Nunito, system-ui, sans-serif; color: var(--ink); background: var(--cream); }
+.bar { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 17px; margin-bottom: 18px; }
+.sun { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, var(--sun), var(--accent)); flex: none; }
+h1 { font-size: 27px; line-height: 1.15; margin: 0 0 6px; font-weight: 900; }
+h2 { font-size: 19px; margin: 22px 0 10px; font-weight: 900; }
+p { margin: 0 0 12px; }
+.muted { color: var(--ink2); font-size: 15px; }
+.card { background: #fff; border-radius: 20px; padding: 16px; }
+.days { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; margin: 14px -2px 0; scroll-snap-type: x mandatory; }
+.day { flex: none; width: 66px; background: #fff; border: 2px solid transparent; border-radius: 16px; text-align: center; padding: 8px 0; font: inherit; font-size: 13px; color: var(--ink2); cursor: pointer; scroll-snap-align: start; }
+.day b { display: block; font-size: 21px; color: var(--ink); }
+.day[aria-pressed="true"] { background: var(--cta); color: #FFE9CF; }
+.day[aria-pressed="true"] b { color: #fff; }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.slot { background: #fff; border: 2px solid var(--peach); border-radius: 14px; padding: 11px 0; font: inherit; font-weight: 800; font-size: 16px; color: var(--ink); cursor: pointer; }
+.slot[aria-pressed="true"] { background: var(--cta); border-color: var(--cta); color: #fff; }
+.btn { display: block; width: 100%; margin-top: 18px; background: var(--cta); color: #fff; border: 0; border-radius: 16px; padding: 16px; font: inherit; font-weight: 900; font-size: 17px; cursor: pointer; text-align: center; text-decoration: none; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn2 { display: block; width: 100%; margin-top: 10px; background: var(--peach); color: var(--ink); border: 0; border-radius: 14px; padding: 13px; font: inherit; font-weight: 900; font-size: 16px; cursor: pointer; text-align: center; text-decoration: none; }
+.btn3 { background: #fff; }
+.link { background: none; border: 0; padding: 0; font: inherit; color: var(--cta); text-decoration: underline; cursor: pointer; font-weight: 800; }
+label { display: block; font-weight: 800; font-size: 14px; margin: 12px 0 5px; }
+input[type=text], input[type=tel], input[type=email] { width: 100%; background: #fff; border: 2px solid var(--peach); border-radius: 12px; padding: 12px; font: inherit; color: var(--ink); }
+h1:focus { outline: none; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.recap { background: var(--ink); color: #FFE9CF; border-radius: 16px; padding: 13px 15px; }
+.recap b { color: #fff; font-size: 17px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { flex: 1; min-width: 90px; background: #fff; border: 2px solid var(--peach); border-radius: 999px; padding: 9px 6px; font: inherit; font-weight: 800; font-size: 14px; color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.site { background: var(--peach); border-radius: 12px; padding: 11px 12px; font-weight: 800; }
+.tag { display: inline-block; background: #E3F1E8; color: var(--green); border-radius: 999px; padding: 1px 9px; font-size: 13px; font-weight: 900; margin-left: 6px; }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink2); margin-top: 14px; font-weight: 600; }
+.consent input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--cta); }
+.err { background: #FDE8E4; color: var(--red); border-radius: 12px; padding: 11px 13px; margin-top: 12px; font-weight: 800; font-size: 15px; }
+.ok { width: 84px; height: 84px; border-radius: 50%; background: #E3F1E8; color: var(--green); display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; margin: 10px auto 12px; }
+.center { text-align: center; }
+.li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.li:last-child { border: 0; }
+.li span { color: var(--ink2); }
+.li b { text-align: right; }
+.foot { margin-top: 30px; font-size: 13px; color: var(--ink2); text-align: center; }
+.hidden { display: none !important; }
+.empty { background: #fff; border-radius: 16px; padding: 16px; color: var(--ink2); }
+</style>
+</head>
+<body>
+<div class="bar"><div class="sun" aria-hidden="true"></div><span id="marque">SunStair</span></div>
+
+<main id="app" aria-live="polite">
+  <p class="muted">Chargement…</p>
+</main>
+
+<p class="foot" id="foot"></p>
+
+<script src="config.js"></script>
+<script>
+(() => {
+  const CFG = window.RDV_CONFIG || {};
+  const $ = (s) => document.querySelector(s);
+  const app = $('#app');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const MEMO = 'sunstair-rdv';
+  const MODES = { telephone: 'Téléphone', sur_place: 'Sur place', visio: 'Visio' };
+  const MODES_PHRASE = { telephone: 'par téléphone', sur_place: 'sur place', visio: 'en visio' };
+  const ERREURS = {
+    creneau_pris: 'Ce créneau vient d\'être pris. Choisissez-en un autre.',
+    consentement_requis: 'Cochez la case pour accepter que vos informations soient gardées pour ce RDV.',
+    nom_invalide: 'Indiquez votre prénom et votre nom.',
+    telephone_invalide: 'Le numéro de téléphone semble incomplet.',
+    email_invalide: 'L\'adresse mail semble incorrecte.',
+    mode_invalide: 'Choisissez comment on se parle.',
+    trop_long: 'Un des champs est trop long.',
+    deja_reserve: 'Vous avez déjà deux RDV à venir avec ce numéro.',
+    trop_de_demandes: 'Trop de demandes en ce moment. Réessayez dans quelques minutes.',
+    rdv_introuvable: 'Ce RDV n\'existe plus ou est déjà passé.',
+  };
+
+  // Paramètres transmis par le QR code de la feuille d'audit.
+  const q = new URLSearchParams(location.search);
+  const audit = {
+    site: (q.get('site') || '').slice(0, 200),
+    note: /^\d{1,3}$/.test(q.get('note') || '') && Number(q.get('note')) <= 100 ? Number(q.get('note')) : null,
+    commerce: (q.get('commerce') || '').slice(0, 120),
+  };
+
+  let infos = { nom: 'SunStair', titre: 'RDV', description: '', duree: 15, modes: ['telephone'], fuseau: 'Europe/Paris', horizon: 21 };
+  let creneaux = [];      // ISO strings
+  let jour = null;        // 'YYYY-MM-DD'
+  let choix = null;       // ISO
+  let mode = null;
+  let deplacement = null; // { id, jeton } quand on déplace un RDV existant
+  const form = { nom: '', commerce: audit.commerce, telephone: '', email: '', consent: false };
+
+  async function rpc(fn, args) {
+    if (!CFG.url || !CFG.cle) throw new Error('config');
+    const r = await fetch(`${CFG.url.replace(/\/$/, '')}/rest/v1/rpc/${fn}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: CFG.cle },
+      body: JSON.stringify(args || {}),
+    });
+    const data = await r.json().catch(() => null);
+    if (!r.ok) { const e = new Error((data && data.message) || `HTTP ${r.status}`); e.code = data && data.message; throw e; }
+    return data;
+  }
+  const messageErreur = (e) => ERREURS[e.code] || (e.message === 'config'
+    ? 'Le calendrier n\'est pas encore branché.'
+    : 'Connexion impossible pour le moment. Vérifiez votre réseau et réessayez.');
+
+  // Dates dans le fuseau du professionnel.
+  const fmt = (opts) => new Intl.DateTimeFormat('fr-FR', { timeZone: infos.fuseau, ...opts });
+  const cle = (iso) => fmt({ year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(iso))
+    .reduce((o, p) => ((o[p.type] = p.value), o), {});
+  const jourDe = (iso) => { const p = cle(iso); return `${p.year}-${p.month}-${p.day}`; };
+  const heure = (iso) => fmt({ hour: '2-digit', minute: '2-digit' }).format(new Date(iso)).replace(':', ' h ').replace(/ h 00$/, ' h');
+  const heureCourte = (iso) => fmt({ hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+  const dateLongue = (iso) => fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(iso));
+  const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  function ecran(html) { app.innerHTML = html; window.scrollTo(0, 0); const h = app.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+
+  // ---------- 1. Choix du créneau
+  async function chargerCreneaux() {
+    const now = new Date(); const fin = new Date(now.getTime() + (infos.horizon + 1) * 864e5);
+    const d = (x) => x.toISOString().slice(0, 10);
+    creneaux = (await rpc('rdv_creneaux', { p_du: d(now), p_au: d(fin) })) || [];
+    creneaux = creneaux.map((x) => new Date(x).toISOString());
+  }
+
+  function vueCreneaux() {
+    const jours = [...new Set(creneaux.map(jourDe))];
+    if (!jour || !jours.includes(jour)) jour = jours[0] || null;
+    const duJour = creneaux.filter((c) => jourDe(c) === jour);
+    const titre = deplacement ? 'Choisissez le nouveau créneau' : esc(infos.titre) + ' avec ' + esc(infos.nom);
+    ecran(`
+      <h1>${titre}</h1>
+      ${deplacement ? '' : `<p class="muted">${esc(infos.description)}</p>`}
+      ${jours.length ? `
+        <div class="days" role="group" aria-label="Jour">${jours.map((j) => {
+          const iso = creneaux.find((c) => jourDe(c) === j);
+          const p = fmt({ weekday: 'short', day: 'numeric' }).formatToParts(new Date(iso));
+          const wd = (p.find((x) => x.type === 'weekday') || {}).value || '';
+          const dn = (p.find((x) => x.type === 'day') || {}).value || '';
+          return `<button type="button" class="day" data-jour="${j}" aria-pressed="${j === jour}" aria-label="${esc(dateLongue(iso))}">${esc(wd)}<b>${esc(dn)}</b></button>`;
+        }).join('')}</div>
+        <h2>${esc(majuscule(dateLongue(duJour[0])))}</h2>
+        <div class="slots" role="group" aria-label="Heure">${duJour.map((c) =>
+          `<button type="button" class="slot" data-c="${c}" aria-pressed="${c === choix}">${esc(heureCourte(c))}</button>`).join('')}</div>
+        <button type="button" class="btn" id="suite" ${choix && jourDe(choix) === jour ? '' : 'disabled'}>${choix && jourDe(choix) === jour ? 'Continuer · ' + esc(heureCourte(choix)) : 'Choisissez une heure'}</button>`
+      : `<div class="empty">Aucun créneau libre pour le moment. Revenez dans quelques jours.</div>`}
+      ${deplacement ? '<button type="button" class="btn2 btn3" id="retour">Garder mon RDV actuel</button>' : ''}`);
+    app.querySelectorAll('.day').forEach((b) => b.addEventListener('click', () => { jour = b.dataset.jour; vueCreneaux(); }));
+    app.querySelectorAll('.slot').forEach((b) => b.addEventListener('click', () => { choix = b.dataset.c; vueCreneaux(); $('#suite').focus(); }));
+    const s = $('#suite'); if (s) s.addEventListener('click', () => (deplacement ? deplacer() : vueFormulaire()));
+    const r = $('#retour'); if (r) r.addEventListener('click', () => { deplacement = null; demarrer(); });
+  }
+
+  // ---------- 2. Coordonnées
+  function vueFormulaire(erreur) {
+    if (!mode || !infos.modes.includes(mode)) mode = infos.modes[0];
+    ecran(`
+      <h1>Vos coordonnées</h1>
+      <div class="recap"><b>${esc(majuscule(dateLongue(choix)))} · ${esc(heureCourte(choix))}</b><br>${infos.duree} minutes avec ${esc(infos.nom)}
+        · <button type="button" class="link" id="changer" style="color:#FFB547">changer</button></div>
+      <form id="f" novalidate>
+        <label for="nom">Votre prénom et nom</label>
+        <input id="nom" type="text" autocomplete="name" maxlength="80" required value="${esc(form.nom)}">
+        <label for="commerce">Votre commerce</label>
+        <input id="commerce" type="text" autocomplete="organization" maxlength="120" value="${esc(form.commerce)}">
+        ${audit.site ? `<label>Site audité</label><div class="site">${esc(audit.site)}${audit.note !== null ? `<span class="tag">note ${audit.note}/100</span>` : ''}</div>` : ''}
+        <label for="tel">Téléphone</label>
+        <input id="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required value="${esc(form.telephone)}">
+        <label for="mail">Mail <span class="muted">(facultatif)</span></label>
+        <input id="mail" type="email" autocomplete="email" maxlength="120" value="${esc(form.email)}" placeholder="pour recevoir la confirmation">
+        ${infos.modes.length > 1 ? `<label id="modeL">Comment on se parle ?</label>
+          <div class="chips" role="group" aria-labelledby="modeL">${infos.modes.map((m) =>
+            `<button type="button" class="chip" data-m="${m}" aria-pressed="${m === mode}">${MODES[m]}</button>`).join('')}</div>` : ''}
+        <label class="consent"><input type="checkbox" id="ok" ${form.consent ? 'checked' : ''}>
+          <span>J'accepte que ${esc(infos.nom)} garde ces informations pour ce RDV. Elles sont effacées sur simple demande.</span></label>
+        ${erreur ? `<div class="err" role="alert">${esc(erreur)}</div>` : ''}
+        <button type="submit" class="btn" id="go">Réserver</button>
+      </form>`);
+    const lire = () => Object.assign(form, { nom: $('#nom').value, commerce: $('#commerce').value, telephone: $('#tel').value, email: $('#mail').value, consent: $('#ok').checked });
+    $('#changer').addEventListener('click', () => { lire(); vueCreneaux(); });
+    $('#f').addEventListener('input', () => { const x = $('#f .err'); if (x) x.remove(); });
+    app.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => { lire(); mode = b.dataset.m; vueFormulaire(); }));
+    $('#f').addEventListener('submit', async (e) => {
+      e.preventDefault(); lire();
+      if (form.nom.trim().length < 2) return vueFormulaire(ERREURS.nom_invalide);
+      if (form.telephone.replace(/[^0-9+]/g, '').length < 10) return vueFormulaire(ERREURS.telephone_invalide);
+      if (!form.consent) return vueFormulaire(ERREURS.consentement_requis);
+      $('#go').disabled = true; $('#go').textContent = 'Réservation…';
+      try {
+        const r = await rpc('rdv_reserver', {
+          p_debut: choix, p_nom: form.nom, p_telephone: form.telephone, p_consentement: true,
+          p_commerce: form.commerce || null, p_email: form.email || null, p_mode: mode,
+          p_site: audit.site || null, p_note: audit.note,
+        });
+        localStorage.setItem(MEMO, JSON.stringify({ id: r.id, jeton: r.jeton }));
+        vueConfirme(r, true);
+      } catch (err) {
+        if (err.code === 'creneau_pris') { choix = null; await chargerCreneaux().catch(() => {}); vueCreneaux(); app.insertAdjacentHTML('afterbegin', `<div class="err" role="alert">${esc(ERREURS.creneau_pris)}</div>`); return; }
+        vueFormulaire(messageErreur(err));
+      }
+    });
+  }
+
+  // ---------- 3. Confirmation et gestion du RDV
+  function lienGoogle(r) {
+    const z = (iso) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const u = new URL('https://calendar.google.com/calendar/render');
+    u.searchParams.set('action', 'TEMPLATE');
+    u.searchParams.set('text', `RDV avec ${infos.nom}`);
+    u.searchParams.set('dates', `${z(r.debut)}/${z(r.fin)}`);
+    u.searchParams.set('details', `${infos.titre} (${MODES_PHRASE[r.mode] || ''})`);
+    return u.toString();
+  }
+  function fichierIcs(r) {
+    const z = (iso) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const t = (s) => String(s).replace(/[\\;,]/g, (c) => '\\' + c).replace(/\n/g, '\\n');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SunStair//RDV//FR', 'BEGIN:VEVENT',
+      `UID:${r.id}@sunstair-rdv`, `DTSTAMP:${z(new Date().toISOString())}`, `DTSTART:${z(r.debut)}`, `DTEND:${z(r.fin)}`,
+      `SUMMARY:${t('RDV avec ' + infos.nom)}`, `DESCRIPTION:${t(infos.titre + ' ' + (MODES_PHRASE[r.mode] || ''))}`,
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    return URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  }
+
+  function vueConfirme(r, nouveau) {
+    const tel = r.mode === 'telephone' ? `${esc(infos.nom)} vous appellera au ${esc(r.telephone)}.` : '';
+    ecran(`
+      <div class="ok" aria-hidden="true">✓</div>
+      <h1 class="center">${nouveau ? 'C\'est réservé !' : 'Votre RDV'}</h1>
+      <p class="muted center">${tel}</p>
+      <div class="card">
+        <div class="li"><span>Date</span><b>${esc(dateLongue(r.debut))}</b></div>
+        <div class="li"><span>Heure</span><b>${esc(heureCourte(r.debut))} · ${infos.duree} min</b></div>
+        <div class="li"><span>Par</span><b>${esc((MODES_PHRASE[r.mode] || '').replace(/^par /, ''))}</b></div>
+        ${r.note !== null && r.note !== undefined ? `<div class="li"><span>Sujet</span><b>votre note ${r.note}/100</b></div>` : ''}
+      </div>
+      <a class="btn2" id="ics" download="rdv-sunstair.ics" href="${fichierIcs(r)}">Ajouter à mon agenda</a>
+      <a class="btn2 btn3" href="${esc(lienGoogle(r))}" target="_blank" rel="noopener">Ajouter à Google Agenda</a>
+      <button type="button" class="btn2 btn3" id="deplacer">Déplacer</button>
+      <button type="button" class="btn2 btn3" id="annuler">Annuler le RDV</button>
+      <p class="muted center" style="margin-top:16px">${r.email ? 'Gardez cette page : elle vous permet de déplacer ou d\'annuler.' : 'Gardez cette page dans vos favoris : elle vous permet de déplacer ou d\'annuler.'}</p>`);
+    $('#deplacer').addEventListener('click', async () => {
+      const m = JSON.parse(localStorage.getItem(MEMO) || 'null'); if (!m) return;
+      deplacement = m; choix = null; jour = jourDe(r.debut);
+      try { await chargerCreneaux(); vueCreneaux(); } catch (e) { erreurGlobale(e); }
+    });
+    $('#annuler').addEventListener('click', () => vueAnnuler(r));
+  }
+
+  function vueAnnuler(r, erreur) {
+    ecran(`
+      <h1>Annuler le RDV ?</h1>
+      <div class="recap"><b>${esc(majuscule(dateLongue(r.debut)))} · ${esc(heureCourte(r.debut))}</b><br>avec ${esc(infos.nom)}</div>
+      ${erreur ? `<div class="err" role="alert">${esc(erreur)}</div>` : ''}
+      <button type="button" class="btn" id="oui">Oui, annuler</button>
+      <button type="button" class="btn2 btn3" id="non">Non, garder mon RDV</button>`);
+    $('#non').addEventListener('click', () => vueConfirme(r, false));
+    $('#oui').addEventListener('click', async () => {
+      const m = JSON.parse(localStorage.getItem(MEMO) || 'null');
+      try {
+        await rpc('rdv_annuler', { p_id: m.id, p_jeton: m.jeton });
+        localStorage.removeItem(MEMO);
+        ecran(`<h1>RDV annulé</h1><p class="muted">C'est noté. Vous pouvez en prendre un autre quand vous voulez.</p>
+          <button type="button" class="btn" id="autre">Prendre un autre RDV</button>`);
+        $('#autre').addEventListener('click', () => { choix = null; demarrer(); });
+      } catch (e) { vueAnnuler(r, messageErreur(e)); }
+    });
+  }
+
+  async function deplacer() {
+    const s = $('#suite'); s.disabled = true; s.textContent = 'Déplacement…';
+    try {
+      const r = await rpc('rdv_deplacer', { p_id: deplacement.id, p_jeton: deplacement.jeton, p_debut: choix });
+      deplacement = null; vueConfirme(r, false);
+      app.insertAdjacentHTML('afterbegin', '<div class="err" style="background:#E3F1E8;color:#2E7D4F" role="status">RDV déplacé.</div>');
+    } catch (e) {
+      if (e.code === 'creneau_pris') { choix = null; await chargerCreneaux().catch(() => {}); vueCreneaux(); }
+      app.insertAdjacentHTML('afterbegin', `<div class="err" role="alert">${esc(messageErreur(e))}</div>`);
+    }
+  }
+
+  function erreurGlobale(e) {
+    ecran(`<h1>Oups</h1><div class="err" role="alert">${esc(messageErreur(e))}</div>
+      <button type="button" class="btn" id="re">Réessayer</button>`);
+    $('#re').addEventListener('click', demarrer);
+  }
+
+  async function demarrer() {
+    try {
+      infos = { ...infos, ...(await rpc('rdv_infos')) };
+      document.title = `Prendre RDV · ${infos.nom}`;
+      $('#marque').textContent = infos.nom;
+      $('#foot').textContent = `Réservation en ligne · ${infos.nom}. Vos informations servent uniquement à ce RDV.`;
+      const m = JSON.parse(localStorage.getItem(MEMO) || 'null');
+      if (m && m.id && m.jeton && !deplacement) {
+        const r = await rpc('rdv_mon_rdv', { p_id: m.id, p_jeton: m.jeton }).catch(() => null);
+        if (r && r.statut === 'confirme' && new Date(r.fin) > new Date()) return vueConfirme(r, false);
+        localStorage.removeItem(MEMO);
+      }
+      await chargerCreneaux();
+      vueCreneaux();
+    } catch (e) { erreurGlobale(e); }
+  }
+  demarrer();
+})();
+</script>
+</body>
+</html>
